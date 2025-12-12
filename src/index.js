@@ -111,6 +111,7 @@ export default {
       body: JSON.stringify({
         from: env.EMAIL_FROM,
         to: env.EMAIL_TO,
+		reply_to: safeEmail,
         subject: "New contact form submission – FORMATIVE Web Solutions",
         html,
       }),
