@@ -46,6 +46,7 @@ export default {
       email,
       topic = "",
       message,
+      source = "",
       marketingConsent = false,
       recaptchaToken,
     } = payload || {};
@@ -89,6 +90,7 @@ export default {
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
     const safeTopic = escapeHtml(topic);
+    const safeSource = escapeHtml(source);
     const safeMessage = escapeHtml(message).replace(/\n/g, "<br>");
 
     const html = `
@@ -96,6 +98,7 @@ export default {
       <p><strong>Name:</strong> ${safeName}</p>
       <p><strong>Email:</strong> ${safeEmail}</p>
       <p><strong>Topic:</strong> ${safeTopic || "(not specified)"}</p>
+      <p><strong>Source:</strong> ${safeSource || "(not specified)"}</p>
       <p><strong>Marketing consent:</strong> ${marketingConsent ? "Yes" : "No"}</p>
       <p><strong>Message:</strong></p>
       <p>${safeMessage}</p>
@@ -111,7 +114,7 @@ export default {
       body: JSON.stringify({
         from: env.EMAIL_FROM,
         to: env.EMAIL_TO,
-		reply_to: safeEmail,
+        reply_to: safeEmail,
         subject: "New contact form submission – FORMATIVE Web Solutions",
         html,
       }),

@@ -9,6 +9,10 @@
 	"compatibility_date": "2025-12-12",
 	"observability": {
 		"enabled": true
+	},
+	"vars": {
+		"EMAIL_FROM": "site@formativewebsolutions.com",
+		"EMAIL_TO": "mike@formativewebsolutions.com"
 	}
 	/**
 	 * Smart Placement
